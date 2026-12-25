@@ -1,4 +1,4 @@
-@font-face{font-family:Han;src:url(assets/brush.ttf) format('truetype');font-display:swap}
+@font-face{font-family:Han;src:url(assets/brush.woff2) format('woff2');font-display:swap}
 :root{--gold:#ebcb8d;--light:#f9ecd0;--red:#a72719;--ink:#281915;--nav:78px;--song:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;--hand:Han,"STKaiti","KaiTi",serif}
 *{box-sizing:border-box}html{scroll-padding-top:var(--nav);background:#101218}body{margin:0;font-family:var(--song);color:var(--light);line-height:1.75}body:has(dialog[open]){overflow:hidden}button,a{cursor:pointer;color:inherit;font:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}button{border:0;padding:0;background:none}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #dc9638;outline-offset:4px}img{display:block;max-width:100%}p,h1,h2,h3,figure{margin:0}svg{width:1.25em;height:1.25em;vertical-align:middle}.symbols,[hidden]{display:none!important}button:active{transform:translateY(1px)}
 header{position:fixed;z-index:8;inset:0 0 auto;height:var(--nav);display:flex;align-items:center;justify-content:space-between;padding:0 4.3%;background:linear-gradient(110deg,#181617,#27201e 50%,#100f12);border-bottom:1px solid #bf9051;box-shadow:0 2px 12px #25150142}
@@ -15,7 +15,7 @@ nav .active:after{content:"";position:absolute;bottom:4px;left:50%;width:7px;hei
 .art{position:absolute;inset:0;z-index:-2;background-image:url(assets/hero.webp);background-position:50% 22%;background-size:cover}
 .hero:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(to top,#0d1119f0,transparent 20%),radial-gradient(ellipse 29% 34% at 25% 47%,#ffefc6a8,transparent)}
 .intro{width:min(39vw,75vh);position:absolute;top:45%;left:24.2%;transform:translate(-50%,-50%);text-align:center}
-h1 img{width:92%;margin:auto;filter:drop-shadow(0 1px 1px #ffebbc55)}
+h1 img{width:92%;height:auto;margin:auto;filter:drop-shadow(0 1px 1px #ffebbc55)}
 .slogan,.over{display:flex;align-items:center;justify-content:center;gap:.6em;letter-spacing:.14em;font-weight:bold}
 .slogan{white-space:nowrap;font-size:clamp(17px,min(1.58vw,3vh),30px);margin:3.4% 0 6.2%;text-shadow:0 0 5px #fff4d4,0 0 14px #fff4d4,0 0 20px #ffe5a6;color:#27100b}
 .slogan svg,.over svg{width:16%;height:18px;color:#803318}.slogan svg:last-child,.over svg:last-child{transform:rotate(180deg)}
