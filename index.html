@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>三国志霸王的大陆 | 四十二城，再战三国</title>
 <meta name="theme-color" content="#151413"><meta name="description" content="从洛阳出兵，逐鹿四十二城。探访《三国志霸王的大陆》的四季地图、城镇内政、大小战场与名将技能，翻阅兵种和道具图鉴，读读作者笔下的那个暑假，了解安卓横屏版。">
-<link rel="icon" href="assets/seal.svg"><link rel="preload" as="image" href="assets/hero.webp"><link rel="preload" as="font" crossorigin href="assets/brush.ttf">
+<link rel="icon" href="assets/seal.svg"><link rel="preload" as="image" fetchpriority="high" href="assets/hero.webp"><link rel="preload" as="font" type="font/woff2" crossorigin href="assets/brush.woff2">
 <link rel="stylesheet" href="style.css"><script defer src="catalog.js"></script><script defer src="main.js"></script>
 </head>
 <body>
@@ -22,7 +22,7 @@
 <section id="home" class="hero">
 <div class="art"></div><div class="embers" aria-hidden="true"></div>
 <div class="intro">
-<h1><img src="assets/main-title.webp" alt="三国志霸王的大陆" fetchpriority="high"></h1>
+<h1><img src="assets/main-title.webp" width="960" height="640" alt="三国志霸王的大陆" fetchpriority="high"></h1>
 <p class="slogan"><svg><use href="#orn"/></svg>那年未竟的天下，今日再战<svg><use href="#orn"/></svg></p>
 <div class="actions"><button class="primary" data-trial><svg><use href="#android"/></svg>安卓版介绍</button><button class="secondary" data-film-launch><svg><use href="#play"/></svg>实机视频</button></div>
 </div>
@@ -84,7 +84,7 @@
 <h2 id="author-title">为什么我会做这款游戏？</h2>
 <div class="letter">
 <figure>
-<img src="assets/summer-memory.webp" loading="lazy" width="1254" height="1254" alt="暑假里，四个孩子围坐在老电视机前，一起玩红白机的插画">
+<img src="assets/summer-memory.webp" loading="lazy" width="900" height="900" alt="暑假里，四个孩子围坐在老电视机前，一起玩红白机的插画">
 <figcaption>那年暑假</figcaption>
 </figure>
 <div class="prose">
@@ -119,7 +119,7 @@
 <div class="screening">
 <div class="film-top"><h2 id="film-title">实机录像</h2><span>桌面版 · 试炼场与内政实录 · 无声</span>
 <button class="close" aria-label="关闭视频">×</button></div>
-<video controls muted playsinline preload="none" poster="assets/shots/gate.webp" aria-label="在洛阳下达内政命令，随后切换到试炼场，观看城门战和关羽与吕布单挑" width="1400" height="630">
+<video controls muted playsinline preload="none" data-poster="assets/shots/gate.webp" aria-label="在洛阳下达内政命令，随后切换到试炼场，观看城门战和关羽与吕布单挑" width="1400" height="630">
 <source src="assets/gameplay.mp4" type="video/mp4">
 <source src="assets/gameplay.webm" type="video/webm">
 </video>

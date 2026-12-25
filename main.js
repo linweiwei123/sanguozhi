@@ -133,6 +133,7 @@ async function jumpTo(seconds){
  video.play().catch(()=>{ /* Native controls remain available if autoplay is restricted. */ });
 }
 for(const launch of $$('[data-film-launch]'))launch.onclick=()=>{
+ if(!video.poster)video.poster=video.dataset.poster;
  film.showModal();
  jumpTo(0);
 };
@@ -198,6 +199,7 @@ function buttons(root,labels,choose){
 
 const unitNames=['主将','骑兵','弓兵','伏骑弓兵','投石弓兵','步兵','象兵','弓骑兵','藤甲兵','标枪兵','侍婢','斧手','刀盾兵','象将','化身骑兵'];
 const unitTabs=buttons($('#formations'),['兵种与变体 · 15','器械与障碍 · 14'],showUnits);
+let unitSpritesReady=!('IntersectionObserver' in window);
 function showUnits(tab){
  unitTabs(tab);
  const list=$('#unit-list'),detail=$('#unit-detail');
@@ -211,12 +213,23 @@ function showUnits(tab){
  });
  [...list.children].forEach((b,i)=>{
   const icon=element('span',undefined,'troop');
-  icon.style.backgroundImage='url("assets/index/'+units[i].icon+'.png")';
+  icon.dataset.sprite='url("assets/index/'+units[i].icon+'.png")';
+  if(unitSpritesReady)icon.style.backgroundImage=icon.dataset.sprite;
   b.prepend(icon);
  });
  list.children[tab?0:7].click();
 }
+// Reserve the whole grid now, but fetch sprites only near the viewport.
 showUnits(0);
+if(!unitSpritesReady){
+ const nearby=new IntersectionObserver(entries=>{
+  if(!entries.some(e=>e.isIntersecting))return;
+  nearby.disconnect();
+  unitSpritesReady=true;
+  for(const icon of document.querySelectorAll('#unit-list .troop'))icon.style.backgroundImage=icon.dataset.sprite;
+ },{rootMargin:'850px'});
+ nearby.observe($('#units'));
+}
 
 const categories=['武器','防具','道具','坐骑'];
 const query=$('#query'),sort=$('#sort'),order=$('#order'),rows=$('#rows');
@@ -233,7 +246,7 @@ function score(item){
 }
 function itemRow(item){
  const row=element('details'),summary=element('summary');
- const icon=element('img');icon.src='assets/index/'+item.icon+'.png';icon.alt='';icon.width=46;icon.height=46;
+ const icon=element('img');icon.loading='lazy';icon.src='assets/index/'+item.icon+'.png';icon.alt='';icon.width=46;icon.height=46;
  const name=element('div',undefined,'iname');
  name.append(element('b',item.name),element('small',item.kind+' · 品质 '+item.rank));
  const facts=Object.entries(item.stats).map(([k,v])=>k+'\u00a0'+v);
