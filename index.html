@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>三国志霸王的大陆 | 四十二城，再战三国</title>
+<meta name="theme-color" content="#151413"><meta name="description" content="从洛阳出兵，逐鹿四十二城。探访《三国志霸王的大陆》的四季地图、城镇内政、大小战场与名将技能，翻阅兵种和道具图鉴，读读作者笔下的那个暑假，了解安卓版获取方式。">
+<link rel="icon" href="assets/seal.svg"><link rel="preload" as="image" href="assets/hero.webp"><link rel="preload" as="font" crossorigin href="assets/brush.ttf">
+<link rel="stylesheet" href="style.css"><script defer src="catalog.js"></script><script defer src="main.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="android" viewBox="0 0 30 28"><path d="M4 13h22a11 11 0 0 0-22 0M4 15h22v5a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3Z" fill="currentColor"/><path d="M8 5 5 1m17 4 3-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10 8v.1M20 8v.1" stroke="#942519" stroke-width="2.5" stroke-linecap="round"/><path d="M10 22v4m10-4v4M1.6 15v5m26.8-5v5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="play" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M14 10.5 26 18 14 25.5Z" fill="currentColor"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6M4 14v6h6" stroke="currentColor" stroke-width="1.7" fill="none"/></symbol>
+<symbol id="orn" viewBox="0 0 110 18"><path d="M0 9h100m-29 0L79 3h9l7 6-7 6h-9l-8-6m12-3 4 3-4 3-4-3Z" stroke="currentColor" fill="none"/><path d="m98 9 6-5 6 5-6 5Z" fill="currentColor"/></symbol>
+</defs></svg>
+<header><a class="brand" href="#home" aria-label="三国志霸王的大陆 首页"><img alt="" src="assets/seal.svg"><span>三国志<small>霸王的大陆</small></span></a>
+<nav id="links" aria-label="主导航"><a href="#home">首页</a><a href="#map">四季</a><a href="#campaign">内政</a><a href="#war">大战场</a><a href="#battle">小战场</a><a href="#units">兵种</a><a href="#items">道具</a><a href="#generals">武将</a><a href="#guide">指南</a><a href="#author">作者原声</a></nav>
+<button class="head-cta" data-trial>获取 APK</button>
+<button class="menu" aria-label="展开导航" aria-expanded="false" aria-controls="links"><i></i><i></i><i></i></button></header>
+<main>
+<section id="home" class="hero">
+<div class="art"></div><div class="embers" aria-hidden="true"></div>
+<div class="intro">
+<h1><img src="assets/main-title.webp" alt="三国志霸王的大陆" fetchpriority="high"></h1>
+<p class="slogan"><svg><use href="#orn"/></svg>那年未竟的天下，今日再战<svg><use href="#orn"/></svg></p>
+<div class="actions"><button class="primary" data-trial><svg><use href="#android"/></svg>获取安卓版</button><button class="secondary" data-film-launch><svg><use href="#play"/></svg>实机视频</button></div>
+</div>
+<a class="down" href="#map">下滑探索<span></span></a>
+</section>
+<section id="map" class="chapter night"><div class="wrap">
+<p class="over">天下舆图</p><h2>四十二城，春去冬来</h2>
+<p class="desc">一座座小城，一面面战旗。还记得当年，你从哪里起兵吗？</p>
+<div class="seasons" data-gallery="seasons"></div>
+<button id="tour"><svg aria-hidden="true"><use href="#expand"/></svg>巡览全部实机截图</button>
+</div></section>
+<section id="campaign" class="chapter paper"><div class="wrap">
+<p class="over">城池内政</p><h2>四枚命令书，先用哪一枚？</h2>
+<div class="showcase" data-gallery="civil"></div>
+</div></section>
+<section id="war" class="chapter night"><div class="wrap">
+<p class="over">大战场</p><h2>隔河望陈留，林中有几骑？</h2>
+<div class="showcase reverse" data-gallery="war"></div>
+</div></section>
+<section id="battle" class="chapter paper"><div class="wrap">
+<p class="over">小战场</p><h2>从两军对垒，到阵前单挑</h2>
+<div class="showcase" data-gallery="duels"></div>
+<button class="film-strip" data-film-launch aria-label="播放 25 秒实机视频">
+<img src="assets/shots/solo.webp" loading="lazy" alt="">
+<span class="film-badge"><svg aria-hidden="true"><use href="#play"/></svg></span>
+<span class="film-label"><b>看关羽迎战吕布</b><small>洛阳内政 · 城门攻防 · 阵前单挑</small></span>
+<span class="film-length">00:25</span>
+</button>
+</div></section>
+<section id="units" class="chapter night"><div class="wrap">
+<p class="over">兵种图鉴</p><h2>骑兵绕后，弓手压阵</h2>
+<p class="desc">从藤甲兵到象兵，点选兵种，比较行动次数和攻击距离。</p>
+<div id="formations" class="choices" aria-label="兵种分类"></div>
+<div id="unit-list"></div><div id="unit-detail" aria-live="polite"></div>
+</div></section>
+<section id="items" class="chapter paper"><div class="wrap">
+<p class="over">道具图鉴</p><h2>一卷兵书，胜过几分武力？</h2>
+<p class="desc">兵书让白刃战的战术值增加 1 点，用计时还可额外获得 5 点智力。翻开武库，查遍 127 件藏品。</p>
+<div class="library">
+<div id="categories" class="choices" aria-label="装备分类"></div>
+<div class="tools"><input id="query" type="search" placeholder="搜名称、类型或效果" aria-label="搜索全部藏品"><select id="sort" aria-label="排序方式"><option>攻击力</option><option>防御力</option><option>品质</option><option>价格</option><option>重量</option><option>马力</option><option>原始顺序</option></select><button id="order" aria-label="切换升降序">降序 ↓</button></div>
+<div id="rows"></div><div class="pagination"><button id="prev">上一页</button><span id="count" aria-live="polite"></span><button id="next">下一页</button></div>
+</div></div></section>
+<section id="generals" class="chapter night"><div class="wrap">
+<p class="over">武将技能</p><h2>谁说潘凤只能当配角？</h2>
+<p class="desc">武将各有绝活，招式取材自三国史事与演义。用对时机，名气不大的武将也能扭转战局。</p>
+<div class="showcase reverse" data-gallery="heroes"></div>
+</div></section>
+<section id="training" class="chapter paper"><div class="wrap">
+<p class="over">武将成长</p><h2>从初出茅庐，到独当一面</h2>
+<div class="showcase" data-gallery="training"></div>
+</div></section>
+<section id="guide" class="chapter night"><div class="wrap">
+<p class="over">新手指南</p><h2>再开一局，从这里起兵</h2>
+<div class="showcase reverse" data-gallery="start"></div>
+</div></section>
+<section id="author" class="chapter paper" aria-labelledby="author-title"><div class="wrap">
+<p class="over">作者原声</p>
+<h2 id="author-title">为什么我会做这款游戏？</h2>
+<div class="letter">
+<figure>
+<img src="assets/summer-memory.webp" loading="lazy" width="1254" height="1254" alt="暑假里，四个孩子围坐在老电视机前，一起玩红白机的插画">
+<figcaption>那年暑假</figcaption>
+</figure>
+<div class="prose">
+<p>小时候，一到暑假，我就跟哥哥阿大、表弟洋仔，还有儿时玩伴理臻一起玩 FC。那时候我就想，要是哪天我也能改一改《三国志霸王的大陆》，那可太了不起了。</p>
+<p>一晃快二十年了。少年的时光仿佛就在昨天，可早已物是人非。只是有时候，在某个无聊的午后，<em>儿时的记忆仍然会对我发起攻击。</em></p>
+<p>我偶尔还会翻出《三国志霸王的大陆》来玩。可现在再看，原版的内容实在太简陋了，我已经很难玩下去了。说来还有点儿难为情，就算想玩，我也只好趁身边没人的时候偷偷玩。</p>
+<p>有一次，我偶然发现，一群跟我一样惦记着这款游戏的玩家，凑在一起做出了《三国志霸王的大陆》GD 版。最让我喜出望外的是，他们给每位武将都设计了贴合《三国演义》原著的技能。我真佩服他们的才华，更佩服他们肯花这么多心思。</p>
+<p>如今 AI 普及了，我也终于有机会试试小时候就想做的事。我用当时 ChatGPT 最强的模型，在 GD 版的基础上，重新做了一版游戏界面。</p>
+<h3>为什么要收费？</h3>
+<p>我希望能有一笔钱，让我把这款游戏一直做下去。我盼着有一天，能让这款老游戏迎来一次真正的复兴。到那时，它也许会叫……</p>
+<p class="next-name">《三国志霸王的大陆<wbr><span> AI 时代版》</span></p>
+</div>
+</div>
+<div class="dedication">
+<p>缅怀在天堂的哥哥——阿大。</p>
+<p>感谢凤婶，允许我在他们开源的《三国志霸王的大陆》GD 版基础上进行二次开发。</p>
+</div>
+</div></section>
+<section id="access" class="chapter night" aria-label="获取安卓版与常见问题"><div class="wrap">
+<div id="buy">
+<div class="offer"><span class="seal">安卓</span><div><h3>加开发者 QQ 领取安装包</h3><p>添加 QQ <b>1021782372</b>，付款后由开发者发送 APK。</p></div></div>
+<div class="amount"><strong><small>¥</small>3.99</strong><span>一次付费<br>安卓横屏版</span></div>
+<button class="primary" data-trial><svg><use href="#android"/></svg>获取 APK</button>
+</div>
+<div class="faq">
+<details><summary>怎样拿到游戏？</summary><p>在 QQ 搜索并添加开发者 1021782372，核对号码和游戏版本，支付 3.99 元后，由开发者通过 QQ 发送安卓安装包。本站不收款。</p></details>
+<details><summary>安装后，桌面上叫什么名字？</summary><p>桌面名称为「三国志霸王的大陆」。本版支持安卓设备横屏游玩，进度保存在本机。卸载游戏或清除数据会删除本机存档。</p></details>
+<details><summary>不习惯战争迷雾，能关掉吗？</summary><p>新局默认开启战场迷雾。在选好时期后的规则页，找到「战场迷雾」即可切换。已有存档沿用原设置。</p></details>
+</div></div></section>
+</main>
+<footer><a href="#home" class="foot-brand">三国志<span>·</span>霸王的大陆</a><p>基于《三国志霸王的大陆》GD 版深度改编的玩家作品<br>实机画面来自当前测试版本，部分功能需在规则中开启。</p><a href="#home">返回首页</a></footer>
+<dialog id="film" aria-labelledby="film-title">
+<div class="screening">
+<div class="film-top"><h2 id="film-title">实机录像</h2><span>桌面版 · 试炼场与内政实录 · 无声</span>
+<button class="close" aria-label="关闭视频">×</button></div>
+<video controls muted playsinline preload="none" poster="assets/shots/gate.webp" aria-label="在洛阳下达内政命令，随后切换到试炼场，观看城门战和关羽与吕布单挑" width="1400" height="630">
+<source src="assets/gameplay.mp4" type="video/mp4">
+<source src="assets/gameplay.webm" type="video/webm">
+</video>
+<div class="film-links" aria-label="实机录像章节">
+<button data-time="0"><span>00:00</span>洛阳内政</button>
+<button data-time="5.8"><span>00:06</span>城门攻防</button>
+<button data-time="18.2"><span>00:18</span>阵前单挑</button>
+<a href="assets/gameplay.mp4" download="三国志霸王的大陆-实机录像.mp4">下载 MP4</a>
+</div>
+</div></dialog>
+<dialog id="light" aria-label="实机画面">
+<button class="close" aria-label="关闭">×</button>
+<div class="stage">
+<div class="shot-scroll"><img alt="" draggable="false"></div>
+<div class="caption"><span></span><button type="button" data-zoom aria-pressed="false">放大细看</button><span></span></div>
+</div>
+<div class="controls"><button data-prev>上一张</button><button data-play>自动播放</button><button data-next>下一张</button></div>
+</dialog>
+<dialog id="trial" aria-labelledby="trial-title"><button class="close" aria-label="关闭">×</button><p class="over">三国志霸王的大陆</p><h2 id="trial-title">获取安卓安装包</h2>
+<div class="trialtext">
+<h3>添加开发者 QQ</h3><p id="qq">1021782372</p>
+<p>核对号码和版本，支付 <strong>3.99 元</strong> 后，开发者会通过 QQ 把 APK 发给你。</p>
+<p id="version">安卓横屏版 · 安装后显示为「三国志霸王的大陆」</p></div>
+<button class="primary" id="copy">复制 QQ 号</button><p id="copied" role="status"></p><a href="#guide" class="guide-link">查看开局指南</a>
+</dialog>
+</body></html>
